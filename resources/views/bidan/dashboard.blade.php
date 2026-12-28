@@ -1,3 +1,4 @@
+
 <title>Dashboard Bidan</title>
 
 <x-app-layout>
@@ -6,32 +7,45 @@
         <p class="text-muted">Selamat datang, {{ Auth::user()->name }}!</p>
 
         <div class="row g-3 mt-3">
+
+            <!-- Review Pemeriksaan -->
             <div class="col-md-4">
-                <div class="card shadow-sm border-0">
-                    <div class="card-body">
-                        <h5>Review Pemeriksaan</h5>
-                        <p class="text-muted">Meninjau hasil pemeriksaan ibu dan balita.</p>
+                <a href="{{ route('peninjauan.index') }}" class="text-decoration-none text-dark">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <h5>Review Pemeriksaan</h5>
+                            <p class="text-muted mb-0">
+                                Meninjau hasil pemeriksaan ibu dan balita.
+                            </p>
+                        </div>
                     </div>
-                </div>
+                </a>
             </div>
 
+            <!-- Konsultasi -->
             <div class="col-md-4">
-                <div class="card shadow-sm border-0">
+                <div class="card shadow-sm border-0 h-100">
                     <div class="card-body">
                         <h5>Konsultasi</h5>
-                        <p class="text-muted">Mengelola konsultasi kesehatan.</p>
+                        <p class="text-muted mb-0">
+                            Mengelola konsultasi kesehatan.
+                        </p>
                     </div>
                 </div>
             </div>
 
+            <!-- Riwayat Pemeriksaan -->
             <div class="col-md-4">
-                <div class="card shadow-sm border-0">
+                <div class="card shadow-sm border-0 h-100">
                     <div class="card-body">
                         <h5>Riwayat Pemeriksaan</h5>
-                        <p class="text-muted">Melihat riwayat pemeriksaan.</p>
+                        <p class="text-muted mb-0">
+                            Melihat riwayat pemeriksaan.
+                        </p>
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </x-app-layout>

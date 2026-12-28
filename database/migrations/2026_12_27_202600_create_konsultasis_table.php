@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -10,10 +11,15 @@ return new class extends Migration
     {
         Schema::create('konsultasi', function (Blueprint $table) {
             $table->id();
+
             $table->foreignId('pemeriksaan_ibu_id')->nullable()
-                ->constrained('pemeriksaan_ibu_hamils')->cascadeOnDelete();
+                ->constrained('pemeriksaan_ibu_hamil')
+                ->cascadeOnDelete();
+
             $table->foreignId('pemeriksaan_balita_id')->nullable()
-                ->constrained('pemeriksaan_balitas')->cascadeOnDelete();
+                ->constrained('pemeriksaan_balita')
+                ->cascadeOnDelete();
+
             $table->foreignId('bidan_id')->constrained('users');
             $table->date('tanggal_konsultasi');
             $table->text('keluhan');
