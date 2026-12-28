@@ -1,173 +1,124 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Ibu - Posyandu Stunting</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f7fa;
-            margin: 0;
-            padding: 30px;
-        }
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="h4 fw-semibold text-dark mb-0">
+            Data Ibu
+        </h2>
+    </x-slot>
 
-        .container {
-            max-width: 1100px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-        }
+    <div class="container py-4">
 
-        h2 {
-            color: #333;
-        }
+        @if(session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
 
-        .btn {
-            display: inline-block;
-            padding: 9px 14px;
-            background: #198754;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            border: none;
-            cursor: pointer;
-        }
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
 
-        .search-form {
-            display: flex;
-            gap: 8px;
-            margin-top: 20px;
-        }
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-semibold mb-0">Daftar Data Ibu</h5>
 
-        .search-form input {
-            padding: 9px;
-            width: 280px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
+                    <a href="{{ route('ibu.create') }}" class="btn btn-primary">
+                        + Tambah Data Ibu
+                    </a>
+                </div>
 
-        .reset {
-            background: #6c757d;
-        }
+                <form action="{{ route('ibu.index') }}" method="GET"
+                    class="row g-2 mb-4">
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
+                    <div class="col-md-5">
+                        <input
+                            type="text"
+                            name="search"
+                            class="form-control"
+                            placeholder="Cari nama atau NIK ibu..."
+                            value="{{ request('search') }}"
+                        >
+                    </div>
 
-        th, td {
-            padding: 12px;
-            border: 1px solid #ddd;
-            text-align: left;
-        }
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-success">
+                            Cari
+                        </button>
+                    </div>
 
-        th {
-            background: #e8f3ed;
-        }
+                    <div class="col-auto">
+                        <a href="{{ route('ibu.index') }}" class="btn btn-secondary">
+                            Reset
+                        </a>
+                    </div>
+                </form>
 
-        .actions {
-            display: flex;
-            gap: 5px;
-        }
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>NIK</th>
+                                <th>Tanggal Lahir</th>
+                                <th>No. HP</th>
+                                <th>Status Kehamilan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
 
-        .edit {
-            background: #ffc107;
-            color: black;
-        }
+                        <tbody>
+                            @forelse($ibus as $ibu)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $ibu->nama }}</td>
+                                    <td>{{ $ibu->nik }}</td>
+                                    <td>{{ $ibu->tanggal_lahir }}</td>
+                                    <td>{{ $ibu->no_hp }}</td>
 
-        .delete {
-            background: #dc3545;
-        }
+                                    <td>
+                                        @if($ibu->status_kehamilan)
+                                            <span class="badge bg-success">Hamil</span>
+                                        @else
+                                            <span class="badge bg-secondary">Tidak Hamil</span>
+                                        @endif
+                                    </td>
 
-        .success {
-            background: #d1e7dd;
-            padding: 12px;
-            margin-bottom: 15px;
-            border-radius: 5px;
-        }
-    </style>
-</head>
-<body>
-<div class="container">
-    <h2>Data Ibu</h2>
+                                    <td>
+                                        <div class="d-flex gap-1">
+                                            <a href="{{ route('ibu.show', $ibu->id) }}"
+                                                class="btn btn-info btn-sm text-white">
+                                                Detail
+                                            </a>
 
-    @if(session('success'))
-        <div class="success">{{ session('success') }}</div>
-    @endif
+                                            <a href="{{ route('ibu.edit', $ibu->id) }}"
+                                                class="btn btn-warning btn-sm">
+                                                Edit
+                                            </a>
 
-    <a href="{{ route('ibu.create') }}" class="btn">
-        + Tambah Data Ibu
-    </a>
+                                            <form action="{{ route('ibu.destroy', $ibu->id) }}"
+                                                method="POST"
+                                                onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                                                @csrf
+                                                @method('DELETE')
 
-    <form action="{{ route('ibu.index') }}" method="GET" class="search-form">
-        <input
-            type="text"
-            name="search"
-            placeholder="Cari nama atau NIK ibu..."
-            value="{{ request('search') }}"
-        >
+                                                <button type="submit" class="btn btn-danger btn-sm">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted py-4">
+                                        Data ibu tidak ditemukan.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
 
-        <button type="submit" class="btn">Cari</button>
-
-        <a href="{{ route('ibu.index') }}" class="btn reset">Reset</a>
-    </form>
-
-    <table>
-        <thead>
-            <tr>
-                <th>No</th>
-                <th>Nama</th>
-                <th>NIK</th>
-                <th>Tanggal Lahir</th>
-                <th>No. HP</th>
-                <th>Status Kehamilan</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($ibus as $ibu)
-                <tr>
-                    <td>{{ $loop->iteration }}</td>
-                    <td>{{ $ibu->nama }}</td>
-                    <td>{{ $ibu->nik }}</td>
-                    <td>{{ $ibu->tanggal_lahir }}</td>
-                    <td>{{ $ibu->no_hp }}</td>
-                    <td>{{ $ibu->status_kehamilan ? 'Hamil' : 'Tidak Hamil' }}</td>
-                    <td>
-                        <div class="actions">
-                            <a href="{{ route('ibu.show', $ibu->id) }}" class="btn">
-                                Detail
-                            </a>
-
-                            <a href="{{ route('ibu.edit', $ibu->id) }}" class="btn edit">
-                                Edit
-                            </a>
-
-                            <form action="{{ route('ibu.destroy', $ibu->id) }}"
-                                  method="POST"
-                                  onsubmit="return confirm('Yakin ingin menghapus data ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn delete">
-                                    Hapus
-                                </button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="7" style="text-align:center">
-                        Data ibu tidak ditemukan.
-                    </td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-</div>
-</body>
-</html>
+            </div>
+        </div>
+    </div>
+</x-app-layout>

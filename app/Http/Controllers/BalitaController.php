@@ -18,7 +18,7 @@ class BalitaController extends Controller
 
             $query->where(function ($q) use ($search) {
                 $q->where('nama', 'like', "%{$search}%")
-                  ->orWhere('nik', 'like', "%{$search}%");
+                    ->orWhere('nik', 'like', "%{$search}%");
             });
         }
 
@@ -54,9 +54,9 @@ class BalitaController extends Controller
     }
 
     // Detail balita
-    public function show(Balita $balita)
+    public function show($id)
     {
-        $balita->load('ibu');
+        $balita = Balita::with('ibu')->findOrFail($id);
 
         return view('balita.show', compact('balita'));
     }

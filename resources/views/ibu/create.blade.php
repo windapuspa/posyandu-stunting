@@ -1,127 +1,118 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Data Ibu</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f7fa;
-            padding: 30px;
-        }
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            Tambah Data Ibu
+        </h2>
+    </x-slot>
 
-        .container {
-            max-width: 650px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-        }
+    <div class="py-8">
+        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white shadow-sm sm:rounded-lg p-6">
 
-        h2 {
-            color: #333;
-        }
+                <h3 class="text-lg font-semibold mb-6">
+                    Form Pendaftaran Ibu
+                </h3>
 
-        label {
-            display: block;
-            margin-top: 15px;
-        }
+                <form action="{{ route('ibu.store') }}" method="POST">
+                    @csrf
 
-        input, textarea, select {
-            width: 100%;
-            padding: 10px;
-            margin-top: 6px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
+                    <div class="mb-4">
+                        <label class="block font-medium mb-2">Nama Lengkap</label>
+                        <input type="text" name="nama"
+                            value="{{ old('nama') }}"
+                            class="w-full border-gray-300 rounded-md shadow-sm"
+                            required>
+                        @error('nama')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-        button, .back {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 5px;
-            background: #198754;
-            color: white;
-            text-decoration: none;
-            cursor: pointer;
-        }
+                    <div class="mb-4">
+                        <label class="block font-medium mb-2">NIK</label>
+                        <input type="text" name="nik" maxlength="16"
+                            value="{{ old('nik') }}"
+                            class="w-full border-gray-300 rounded-md shadow-sm"
+                            required>
+                        @error('nik')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-        .back {
-            background: #6c757d;
-        }
+                    <div class="mb-4">
+                        <label class="block font-medium mb-2">Tanggal Lahir</label>
+                        <input type="date" name="tanggal_lahir"
+                            value="{{ old('tanggal_lahir') }}"
+                            class="w-full border-gray-300 rounded-md shadow-sm"
+                            required>
+                        @error('tanggal_lahir')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-        .error {
-            color: #dc3545;
-            font-size: 13px;
-        }
-    </style>
-</head>
-<body>
-<div class="container">
-    <h2>Form Pendaftaran Ibu</h2>
+                    <div class="mb-4">
+                        <label class="block font-medium mb-2">Alamat</label>
+                        <textarea name="alamat" rows="3"
+                            class="w-full border-gray-300 rounded-md shadow-sm"
+                            required>{{ old('alamat') }}</textarea>
+                        @error('alamat')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-    <form action="{{ route('ibu.store') }}" method="POST">
-        @csrf
+                    <div class="mb-4">
+                        <label class="block font-medium mb-2">Nomor HP</label>
+                        <input type="text" name="no_hp"
+                            value="{{ old('no_hp') }}"
+                            class="w-full border-gray-300 rounded-md shadow-sm"
+                            required>
+                        @error('no_hp')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-        <label>User ID</label>
-        <input type="number" name="user_id" value="{{ old('user_id') }}" required>
-        @error('user_id')
-            <div class="error">{{ $message }}</div>
-        @enderror
+                    <div class="mb-4">
+                        <label class="block font-medium mb-2">Tanggal HPL</label>
+                        <input type="date" name="tanggal_hpt"
+                            value="{{ old('tanggal_hpt') }}"
+                            class="w-full border-gray-300 rounded-md shadow-sm">
+                        @error('tanggal_hpt')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-        <label>Nama Lengkap</label>
-        <input type="text" name="nama" value="{{ old('nama') }}" required>
-        @error('nama')
-            <div class="error">{{ $message }}</div>
-        @enderror
+                    <div class="mb-6">
+                        <label class="block font-medium mb-2">Status Kehamilan</label>
+                        <select name="status_kehamilan"
+                            class="w-full border-gray-300 rounded-md shadow-sm"
+                            required>
+                            <option value="">Pilih Status</option>
+                            <option value="1" {{ old('status_kehamilan') == '1' ? 'selected' : '' }}>
+                                Hamil
+                            </option>
+                            <option value="0" {{ old('status_kehamilan') == '0' ? 'selected' : '' }}>
+                                Tidak Hamil
+                            </option>
+                        </select>
+                        @error('status_kehamilan')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-        <label>NIK</label>
-        <input type="text" name="nik" maxlength="16" value="{{ old('nik') }}" required>
-        @error('nik')
-            <div class="error">{{ $message }}</div>
-        @enderror
+                    <div class="flex gap-3">
+                        <button type="submit"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md">
+                            Simpan Data
+                        </button>
 
-        <label>Tanggal Lahir</label>
-        <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir') }}" required>
-        @error('tanggal_lahir')
-            <div class="error">{{ $message }}</div>
-        @enderror
+                        <a href="{{ route('ibu.index') }}"
+                            class="bg-gray-500 hover:bg-gray-600 text-white px-5 py-2 rounded-md">
+                            Kembali
+                        </a>
+                    </div>
+                </form>
 
-        <label>Alamat</label>
-        <textarea name="alamat" required>{{ old('alamat') }}</textarea>
-        @error('alamat')
-            <div class="error">{{ $message }}</div>
-        @enderror
-
-        <label>Nomor HP</label>
-        <input type="text" name="no_hp" value="{{ old('no_hp') }}" required>
-        @error('no_hp')
-            <div class="error">{{ $message }}</div>
-        @enderror
-
-        <label>Tanggal HPL</label>
-        <input type="date" name="tanggal_hpt" value="{{ old('tanggal_hpt') }}">
-        @error('tanggal_hpt')
-            <div class="error">{{ $message }}</div>
-        @enderror
-
-        <label>Status Kehamilan</label>
-        <select name="status_kehamilan" required>
-            <option value="">Pilih Status</option>
-            <option value="1">Hamil</option>
-            <option value="0">Tidak Hamil</option>
-        </select>
-        @error('status_kehamilan')
-            <div class="error">{{ $message }}</div>
-        @enderror
-
-        <button type="submit">Simpan Data</button>
-        <a href="{{ route('ibu.index') }}" class="back">Kembali</a>
-    </form>
-</div>
-</body>
-</html>
+            </div>
+        </div>
+    </div>
+</x-app-layout>
