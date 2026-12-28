@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\SkriningStuntingController;
+use App\Http\Controllers\PemeriksaanBalitaController;
+use App\Http\Controllers\PemeriksaanIbuHamilController;
+use App\Http\Controllers\SesiPertemuanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\IbuController;
 use App\Http\Controllers\BalitaController;
@@ -77,4 +81,27 @@ Route::resource('ibu', IbuController::class);
 Route::resource('balita', BalitaController::class);
 });
 
+// Fitur Sesi Pertemuan
+Route::middleware(['auth', 'role:kader,bidan'])->group(function () {
+    Route::resource('sesi-pertemuan', SesiPertemuanController::class)
+        ->except(['show']);
+});
+
+Route::middleware(['auth', 'role:kader,bidan'])->group(function () {
+    Route::resource(
+        'pemeriksaan-ibu-hamil',
+        PemeriksaanIbuHamilController::class
+    )->only(['index', 'create', 'store']);
+});
+Route::middleware(['auth', 'role:kader,bidan'])->group(function () {
+    Route::resource(
+        'pemeriksaan-balita',
+        PemeriksaanBalitaController::class
+    )->only(['index', 'create', 'store']);
+});
+Route::middleware(['auth', 'role:kader,bidan'])->group(function () {
+    Route::get('/hasil-skrining-stunting',
+        [SkriningStuntingController::class, 'index']
+    )->name('skrining-stunting.index');
+});
 require __DIR__.'/auth.php';

@@ -17,7 +17,7 @@ class Ibu extends Model
         'tanggal_lahir',
         'alamat',
         'no_hp',
-        'tanggal_hpt',
+        'tanggal_hpht',
         'status_kehamilan',
     ];
 
@@ -31,3 +31,4 @@ class Ibu extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 }
+
