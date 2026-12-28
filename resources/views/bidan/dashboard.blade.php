@@ -51,6 +51,21 @@
                 </a>
             </div>
 
+            <!-- Monitoring Perkembangan Balita -->
+            <div class="col-md-4">
+                <a href="{{ route('monitoring-balita.index') }}"
+                class="text-decoration-none text-dark d-block">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <h5>Monitoring Perkembangan Balita</h5>
+                            <p class="text-muted mb-0">
+                                Memantau perkembangan berat dan tinggi badan balita.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
         </div>
     </div>
 </x-app-layout>

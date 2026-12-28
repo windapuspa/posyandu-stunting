@@ -6,6 +6,9 @@ use App\Http\Controllers\PeninjauanController;
 use App\Http\Controllers\KonsultasiController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RiwayatPemeriksaanController;
+use App\Http\Controllers\MonitoringBalitaController;
+use App\Http\Controllers\GrafikLaporanController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -88,6 +91,12 @@ Route::middleware(['auth', 'role:bidan'])->group(function () {
 
     Route::get('/riwayat-pemeriksaan', [RiwayatPemeriksaanController::class, 'index'])
     ->name('riwayat-pemeriksaan.index');
+
+    Route::get('/monitoring-balita', [MonitoringBalitaController::class, 'index'])
+    ->name('monitoring-balita.index');
+
+    Route::get('/grafik-laporan', [GrafikLaporanController::class, 'index'])
+    ->name('grafik-laporan.index');
 });
 
 require __DIR__.'/auth.php';
