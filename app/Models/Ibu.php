@@ -17,9 +17,14 @@ class Ibu extends Model
         'tanggal_lahir',
         'alamat',
         'no_hp',
-        'tanggal_hpt',
+        'tanggal_hpht',
         'status_kehamilan',
     ];
+
+    public function pemeriksaan()
+    {
+        return $this->hasMany(PemeriksaanIbuHamil::class, 'ibu_id');
+    }
 
     public function balitas(): HasMany
     {

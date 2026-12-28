@@ -4,7 +4,13 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\IbuController;
 use App\Http\Controllers\BalitaController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\PeninjauanController;
+use App\Http\Controllers\KonsultasiController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RiwayatPemeriksaanController;
+use App\Http\Controllers\MonitoringBalitaController;
+use App\Http\Controllers\GrafikLaporanController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -75,6 +81,29 @@ Route::resource('ibu', IbuController::class);
 
 // Data Balita
 Route::resource('balita', BalitaController::class);
+});
+// Peninjauan dan konsultasi (khusus bidan)
+Route::middleware(['auth', 'role:bidan'])->group(function () {
+    Route::get('/peninjauan', [PeninjauanController::class, 'index'])
+        ->name('peninjauan.index');
+
+    Route::resource('konsultasi', KonsultasiController::class)
+    ->except('show');
+
+    Route::get('/peninjauan/{jenis}/{id}', [PeninjauanController::class, 'create'])
+    ->whereIn('jenis', ['ibu', 'balita'])->name('peninjauan.create');
+
+    Route::post('/peninjauan/{jenis}/{id}', [PeninjauanController::class, 'store'])
+    ->whereIn('jenis', ['ibu', 'balita'])->name('peninjauan.store');
+
+    Route::get('/riwayat-pemeriksaan', [RiwayatPemeriksaanController::class, 'index'])
+    ->name('riwayat-pemeriksaan.index');
+
+    Route::get('/monitoring-balita', [MonitoringBalitaController::class, 'index'])
+    ->name('monitoring-balita.index');
+
+    Route::get('/grafik-laporan', [GrafikLaporanController::class, 'index'])
+    ->name('grafik-laporan.index');
 });
 
 require __DIR__.'/auth.php';
