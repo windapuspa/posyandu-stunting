@@ -76,9 +76,9 @@ Route::middleware(['auth', 'role:bidan'])->group(function () {
     Route::get('/peninjauan', [PeninjauanController::class, 'index'])
         ->name('peninjauan.index');
 
-    //Route::resource('konsultasi', KonsultasiController::class)
-        //->parameters(['konsultasi' => 'konsultasi'])
-        //->except('show');
+    Route::resource('konsultasi', KonsultasiController::class)
+    ->except('show');
+
     Route::get('/peninjauan/{jenis}/{id}', [PeninjauanController::class, 'create'])
     ->whereIn('jenis', ['ibu', 'balita'])->name('peninjauan.create');
 

@@ -24,14 +24,16 @@
 
             <!-- Konsultasi -->
             <div class="col-md-4">
-                <div class="card shadow-sm border-0 h-100">
-                    <div class="card-body">
-                        <h5>Konsultasi</h5>
-                        <p class="text-muted mb-0">
-                            Mengelola konsultasi kesehatan.
-                        </p>
+                <a href="{{ route('konsultasi.index') }}" class="text-decoration-none text-dark">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <h5>Konsultasi</h5>
+                            <p class="text-muted mb-0">
+                                Mengelola konsultasi kesehatan.
+                            </p>
+                        </div>
                     </div>
-                </div>
+                </a>
             </div>
 
             <!-- Riwayat Pemeriksaan -->
