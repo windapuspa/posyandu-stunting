@@ -38,14 +38,17 @@
 
             <!-- Riwayat Pemeriksaan -->
             <div class="col-md-4">
-                <div class="card shadow-sm border-0 h-100">
-                    <div class="card-body">
-                        <h5>Riwayat Pemeriksaan</h5>
-                        <p class="text-muted mb-0">
-                            Melihat riwayat pemeriksaan.
-                        </p>
+                <a href="{{ route('riwayat-pemeriksaan.index') }}"
+                class="text-decoration-none text-dark d-block">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <h5>Riwayat Pemeriksaan</h5>
+                            <p class="text-muted mb-0">
+                                Melihat riwayat pemeriksaan ibu hamil dan balita.
+                            </p>
+                        </div>
                     </div>
-                </div>
+                </a>
             </div>
 
         </div>

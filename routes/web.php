@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PeninjauanController;
 use App\Http\Controllers\KonsultasiController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RiwayatPemeriksaanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -84,6 +85,9 @@ Route::middleware(['auth', 'role:bidan'])->group(function () {
 
     Route::post('/peninjauan/{jenis}/{id}', [PeninjauanController::class, 'store'])
     ->whereIn('jenis', ['ibu', 'balita'])->name('peninjauan.store');
+
+    Route::get('/riwayat-pemeriksaan', [RiwayatPemeriksaanController::class, 'index'])
+    ->name('riwayat-pemeriksaan.index');
 });
 
 require __DIR__.'/auth.php';
