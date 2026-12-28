@@ -1,46 +1,79 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Data Ibu</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
 
-<div class="container mt-5">
-    <div class="card shadow-sm">
-        <div class="card-header">
-            <h4>Detail Data Ibu</h4>
-        </div>
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="h4 fw-semibold text-dark mb-0">
+            Edit Data Ibu
+        </h2>
+    </x-slot>
 
-        <div class="card-body">
-            <p><strong>Nama:</strong> {{ $ibu->nama }}</p>
-            <p><strong>NIK:</strong> {{ $ibu->nik }}</p>
-            <p><strong>Tanggal Lahir:</strong> {{ $ibu->tanggal_lahir }}</p>
-            <p><strong>Alamat:</strong> {{ $ibu->alamat }}</p>
-            <p><strong>No. HP:</strong> {{ $ibu->no_hp }}</p>
-            <p><strong>Tanggal HPT:</strong> {{ $ibu->tanggal_hpt ?? '-' }}</p>
-            <p><strong>Status Kehamilan:</strong>
-                {{ $ibu->status_kehamilan ? 'Hamil' : 'Tidak Hamil' }}
-            </p>
+    <div class="py-4">
+        <div class="container">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="mb-3">Form Edit Data Ibu</h5>
 
-            <hr>
+                    <form action="{{ route('ibu.update', $ibu->id) }}" method="POST">
+                        @csrf
+                        @method('PUT')
 
-            <h5>Data Balita</h5>
+                        <div class="mb-3">
+                            <label class="form-label">Nama Ibu</label>
+                            <input type="text" name="nama" class="form-control"
+                                value="{{ old('nama', $ibu->nama) }}" required>
+                            @error('nama')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-            @forelse ($ibu->balitas as $balita)
-                <p>{{ $balita->nama }} - {{ $balita->tanggal_lahir }}</p>
-            @empty
-                <p>Belum ada data balita.</p>
-            @endforelse
+                        <div class="mb-3">
+                            <label class="form-label">NIK</label>
+                            <input type="text" name="nik" class="form-control"
+                                maxlength="16" value="{{ old('nik', $ibu->nik) }}" required>
+                            @error('nik')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-            <a href="{{ route('ibu.index') }}" class="btn btn-secondary mt-3">
-                Kembali
-            </a>
+                        <div class="mb-3">
+                            <label class="form-label">Tanggal Lahir</label>
+                            <input type="date" name="tanggal_lahir" class="form-control"
+                                value="{{ old('tanggal_lahir', $ibu->tanggal_lahir) }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Alamat</label>
+                            <textarea name="alamat" class="form-control" required>{{ old('alamat', $ibu->alamat) }}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">No. HP</label>
+                            <input type="text" name="no_hp" class="form-control"
+                                value="{{ old('no_hp', $ibu->no_hp) }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Tanggal HPT</label>
+                            <input type="date" name="tanggal_hpt" class="form-control"
+                                value="{{ old('tanggal_hpt', $ibu->tanggal_hpt) }}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Status Kehamilan</label>
+                            <select name="status_kehamilan" class="form-select" required>
+                                <option value="1" {{ old('status_kehamilan', $ibu->status_kehamilan) == 1 ? 'selected' : '' }}>
+                                    Hamil
+                                </option>
+                                <option value="0" {{ old('status_kehamilan', $ibu->status_kehamilan) == 0 ? 'selected' : '' }}>
+                                    Tidak Hamil
+                                </option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                        <a href="{{ route('ibu.index') }}" class="btn btn-secondary">Batal</a>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
-</div>
-
-</body>
-</html>
+</x-app-layout>

@@ -5,27 +5,26 @@ namespace App\Http\Controllers;
 use App\Models\Ibu;
 use Illuminate\Http\Request;
 
-
 class IbuController extends Controller
 {
     // Menampilkan seluruh data ibu
     public function index(Request $request)
-{
-    $query = Ibu::query();
+    {
+        $query = Ibu::query();
 
-    if ($request->filled('search')) {
-        $search = $request->search;
+        if ($request->filled('search')) {
+            $search = $request->search;
 
-        $query->where(function ($q) use ($search) {
-            $q->where('nama', 'like', "%{$search}%")
-              ->orWhere('nik', 'like', "%{$search}%");
-        });
+            $query->where(function ($q) use ($search) {
+                $q->where('nama', 'like', "%{$search}%")
+                    ->orWhere('nik', 'like', "%{$search}%");
+            });
+        }
+
+        $ibus = $query->latest()->get();
+
+        return view('ibu.index', compact('ibus'));
     }
-
-    $ibus = $query->latest()->get();
-
-    return view('ibu.index', compact('ibus'));
-}
 
     // Menampilkan form tambah ibu
     public function create()
@@ -37,7 +36,6 @@ class IbuController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'user_id' => 'required|exists:users,id',
             'nama' => 'required|string|max:100',
             'nik' => 'required|string|size:16|unique:ibu,nik',
             'tanggal_lahir' => 'required|date',
@@ -46,6 +44,9 @@ class IbuController extends Controller
             'tanggal_hpt' => 'nullable|date',
             'status_kehamilan' => 'required|boolean',
         ]);
+
+        // Mengambil ID akun yang sedang login secara otomatis
+        $validated['user_id'] = auth()->id();
 
         Ibu::create($validated);
 
