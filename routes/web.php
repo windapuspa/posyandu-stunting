@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\PeninjauanController;
+use App\Http\Controllers\KonsultasiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -68,6 +70,20 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+// Peninjauan dan konsultasi (khusus bidan)
+Route::middleware(['auth', 'role:bidan'])->group(function () {
+    Route::get('/peninjauan', [PeninjauanController::class, 'index'])
+        ->name('peninjauan.index');
+
+    //Route::resource('konsultasi', KonsultasiController::class)
+        //->parameters(['konsultasi' => 'konsultasi'])
+        //->except('show');
+    Route::get('/peninjauan/{jenis}/{id}', [PeninjauanController::class, 'create'])
+    ->whereIn('jenis', ['ibu', 'balita'])->name('peninjauan.create');
+
+    Route::post('/peninjauan/{jenis}/{id}', [PeninjauanController::class, 'store'])
+    ->whereIn('jenis', ['ibu', 'balita'])->name('peninjauan.store');
 });
 
 require __DIR__.'/auth.php';
