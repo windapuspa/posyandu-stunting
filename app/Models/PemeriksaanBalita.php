@@ -9,6 +9,7 @@ class PemeriksaanBalita extends Model
 {
     protected $table = 'pemeriksaan_balita';
 
+ fitur-pemeriksaan
     protected $fillable = [
         'balita_id',
         'sesi_pertemuan_id',
@@ -44,3 +45,14 @@ class PemeriksaanBalita extends Model
         return $this->belongsTo(User::class, 'kader_id');
     }
 }
+public function balita()
+{
+    return $this->belongsTo(Balita::class);
+}
+
+public function konsultasi()
+{
+    return $this->hasMany(Konsultasi::class, 'pemeriksaan_balita_id');
+}
+}
+ main

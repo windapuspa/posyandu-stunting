@@ -9,6 +9,7 @@ class PemeriksaanIbuHamil extends Model
 {
     protected $table = 'pemeriksaan_ibu_hamil';
 
+fitur-pemeriksaan
     protected $fillable = [
         'ibu_id',
         'sesi_pertemuan_id',
@@ -42,3 +43,15 @@ class PemeriksaanIbuHamil extends Model
         return $this->belongsTo(User::class, 'kader_id');
     }
 }
+
+public function ibu()
+{
+    return $this->belongsTo(Ibu::class);
+}
+
+public function konsultasi()
+{
+    return $this->hasMany(Konsultasi::class, 'pemeriksaan_ibu_id');
+}
+}
+ main

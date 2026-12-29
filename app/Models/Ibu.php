@@ -21,6 +21,11 @@ class Ibu extends Model
         'status_kehamilan',
     ];
 
+    public function pemeriksaan()
+    {
+        return $this->hasMany(PemeriksaanIbuHamil::class, 'ibu_id');
+    }
+
     public function balitas(): HasMany
     {
         return $this->hasMany(Balita::class, 'ibu_id');
@@ -30,5 +35,8 @@ class Ibu extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+fitur-pemeriksaan
 }
 
+}
+main

@@ -18,6 +18,11 @@ class Balita extends Model
         'alamat',
     ];
 
+    public function pemeriksaan()
+    {
+        return $this->hasMany(PemeriksaanBalita::class, 'balita_id');
+    }
+
     public function ibu(): BelongsTo
     {
         return $this->belongsTo(Ibu::class, 'ibu_id');
