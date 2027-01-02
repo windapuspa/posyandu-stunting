@@ -41,7 +41,7 @@ class IbuController extends Controller
             'tanggal_lahir' => 'required|date',
             'alamat' => 'required|string',
             'no_hp' => 'required|string|max:15',
-            'tanggal_hpt' => 'nullable|date',
+            'tanggal_hpht' => 'nullable|date',
             'status_kehamilan' => 'required|boolean',
         ]);
 
@@ -75,7 +75,7 @@ class IbuController extends Controller
             'tanggal_lahir' => 'required|date',
             'alamat' => 'required|string',
             'no_hp' => 'required|string|max:15',
-            'tanggal_hpt' => 'nullable|date',
+            'tanggal_hpht' => 'nullable|date',
             'status_kehamilan' => 'required|boolean',
         ]);
 
@@ -94,3 +94,4 @@ class IbuController extends Controller
             ->with('success', 'Data ibu berhasil dihapus.');
     }
 }
+
